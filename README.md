@@ -1,29 +1,77 @@
-# TokenCard
+<p align="center">
+  <img src="assets/tokencard-token.png" width="150" alt="TokenCard 图标">
+</p>
 
-![TokenCard 界面预览](assets/tokencard-pop.png)
+<h1 align="center">TokenCard</h1>
 
-TokenCard 是一款为 Arch Linux / GNOME 打造的桌面 AI 用量看板。它把 ChatGPT / Codex、OpenAI API、OpenCode、LiteLLM 与 DeepSeek 的 Token、费用、余额和限额集中到一张随时可见的卡片中。
+<p align="center">
+  <strong>把散落在不同 AI 服务里的 Token、费用与限额，收进一张 GNOME 桌面卡片。</strong>
+</p>
 
-应用使用 Python、GTK 4 和 libadwaita 构建，无需安装 GNOME Shell 扩展。
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white">
+  <img alt="GTK" src="https://img.shields.io/badge/GTK-4-4A86CF?logo=gtk&logoColor=white">
+  <img alt="libadwaita" src="https://img.shields.io/badge/libadwaita-GNOME-4A86CF?logo=gnome&logoColor=white">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Arch%20Linux-1793D1?logo=archlinux&logoColor=white">
+</p>
 
-## 功能亮点
+TokenCard 是一款面向 Arch Linux / GNOME 的桌面 AI 用量看板。它统一追踪 **ChatGPT / Codex、OpenAI API、OpenCode、LiteLLM 与 DeepSeek**，让今日 Token、订阅限额、模型用量、费用、余额和预算一眼可见。
 
-- **多来源统一查看**：支持 ChatGPT / Codex、OpenAI API、OpenCode、LiteLLM Proxy 和 DeepSeek API。
-- **实时用量卡片**：展示今日与当月 Token、费用、预算余额、账户余额以及订阅限额。
-- **可视化统计**：提供每日趋势、模型明细、供应商汇总、缓存命中率和费用图表。
-- **预算管理**：可设置 Token 与费用月预算、每日 Token 上限，并用颜色直观提示用量等级。
-- **本地优先与安全存储**：本地统计直接在设备上读取，API 密钥保存到 GNOME Keyring，不写入项目配置。
-- **GNOME 桌面集成**：支持应用菜单、登录自启动、透明悬浮卡片、拖动固定和后台自动刷新。
-- **波普艺术界面**：高饱和配色、粗黑描边和硬阴影，兼顾快速浏览与完整统计。
+它使用 Python、GTK 4 与 libadwaita 构建，无需 GNOME Shell 扩展。
 
-## 运行环境
+## 桌面卡片
 
-- Arch Linux（其他提供 GTK 4、libadwaita 与 PyGObject 的 Linux 发行版也可自行尝试）
-- GNOME / Wayland
+<p align="center">
+  <img src="assets/desktop-card.png" width="420" alt="TokenCard 桌面卡片截图">
+</p>
+
+桌面卡片是一块常驻、透明、无边框的小看板，适合工作时随手确认消耗情况。
+
+- **今日 Token**：快速判断当天的使用强度。
+- **5 小时与每周限额**：显示 ChatGPT / Codex 当前窗口的剩余比例。
+- **累计 Token 与费用**：彩色分组数字便于识别数量级，色带表现预算比例。
+- **预算剩余**：费用和 Token 预算由用户设置，只作提醒，不会阻断任何调用。
+- **快捷控制**：展开完整统计、固定卡片位置或关闭窗口。
+- **轻量刷新**：启动时先读取本地缓存，默认每三分钟后台更新一次。
+
+卡片支持切换数据来源、拖动位置、悬停查看精确值；双击内容区或点击展开按钮即可进入完整应用。
+
+## 完整应用 UI
+
+<p align="center">
+  <img src="assets/app-dashboard.png" alt="TokenCard 完整统计界面截图">
+</p>
+
+完整界面沿用醒目的波普艺术语言：高饱和平涂、粗黑描边和硬阴影。信息层级保持简单，先看摘要，再看趋势和明细。
+
+- **顶部导航**：在 Token 总览、LiteLLM、OpenAI 与 DeepSeek 页面之间切换。
+- **摘要卡片**：同时展示每日、累计和今日 Token。
+- **每日趋势**：七级纵轴与分段颜色帮助识别正常、偏高和极端用量。
+- **模型与供应商视图**：可按日期或模型查看用量、请求数、输入/输出 Token 和费用。
+- **费用分析**：OpenAI 与 DeepSeek 页面可直接展开每日费用图和模型花费。
+- **缓存分析**：展示命中率、每日命中/未命中以及缓存失效原因。
+- **个性化设置**：选择卡片指标，设置费用预算、Token 月预算和每日 Token 上限。
+
+## 功能一览
+
+| 能力 | 说明 |
+| --- | --- |
+| 多来源统计 | ChatGPT / Codex、OpenAI API、OpenCode、LiteLLM Proxy、DeepSeek API |
+| 用量可视化 | 今日、每日、累计、按模型、按供应商与缓存命中统计 |
+| 费用与余额 | 组织费用、代理费用、DeepSeek 官方余额与订阅参考价 |
+| 预算提醒 | Token 月预算、费用月预算、每日 Token 图表上限 |
+| 桌面集成 | 应用菜单、登录自启动、悬浮卡片、位置固定与后台刷新 |
+| 凭据安全 | API 密钥存入 GNOME Keyring，不写入仓库或普通配置文件 |
+
+## 系统要求
+
+- Arch Linux + GNOME / Wayland
 - Python 3
 - GTK 4、libadwaita、PyGObject、pycairo 与 libsecret
 
-## 安装与打开
+其他提供上述依赖的 Linux 发行版也可以自行尝试。
+
+## 安装
 
 ```sh
 sudo pacman -S --needed python python-gobject python-cairo gtk4 libadwaita libsecret
@@ -33,6 +81,8 @@ gtk-launch io.github.tokencard.TokenCard
 ```
 
 也可在 GNOME 应用列表打开 **TokenCard**，或运行 `/usr/bin/python3 app.py`。安装脚本不需要 `sudo`，只注册当前用户的应用菜单项和 XDG 登录自启动。保留项目目录原位；移动后重新执行 `desktop.py`。
+
+## 使用与图表规则
 
 - 用小组件顶部的下拉菜单切换来源。双击竖柱区（或点展开图标）打开完整统计，右键关闭，拖动工具栏移动；点图钉可固定当前位置，再次点击恢复拖动。GNOME Wayland 下它是透明无边框窗口，不会固定在壁纸层。
 - 平时只显示彩色色带：设置预算后色带长度对应预算比例，未设预算的用量和余额使用对数刻度；悬停可看精确值。卡片顶部可直接看今日已用 Token；每项指标为「小标题 + 数字与色带」的简约两行布局，Token 用量项只显示彩色数字。
